@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portal IQ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Portal IQ">
+        <span class="brand-mark">IQ</span>
+        <span>Portal IQ</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#finder" data-nav-tab="overview">Overview</a>
+        <a href="#finder" data-nav-tab="roster">Roster/Transfers</a>
+        <a href="#finder" data-nav-tab="coaches">Coaches</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero intake-page" id="questionnairePage" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Transfer Fit Finder</p>
+          <h1 id="hero-title">Portal IQ</h1>
+          <p class="hero-slogan">Find your best transfer fit based on roster opportunity.</p>
+          <p class="hero-description">
+            Portal IQ helps transfer baseball players compare schools by looking at roster size, position crowding, class fit, transfer level, and region.
+          </p>
+        </div>
+
+        <form class="portal-intake-card" id="userProfileForm">
+          <div>
+            <p class="eyebrow">Player Questionnaire</p>
+            <h2>Build Your Portal IQ</h2>
+          </div>
+
+          <label for="profilePosition">Position</label>
+          <select id="profilePosition" required>
+            <option value="">Choose position</option>
+            <option value="RHP">RHP</option>
+            <option value="LHP">LHP</option>
+            <option value="UTL">UTL</option>
+            <option value="C">C</option>
+            <option value="1B">1B</option>
+            <option value="2B">2B</option>
+            <option value="3B">3B</option>
+            <option value="SS">SS</option>
+            <option value="OF">OF</option>
+          </select>
+
+          <label for="profileClass">Eligibility Year for Next Season</label>
+          <select id="profileClass" required>
+            <option value="">Choose class</option>
+            <option value="Freshman">Freshman</option>
+            <option value="Sophomore">Sophomore</option>
+            <option value="Junior">Junior</option>
+            <option value="Senior">Senior</option>
+            <option value="Grad">Grad</option>
+          </select>
+
+          <label for="profileLevel">Transfer Level</label>
+          <select id="profileLevel" required>
+            <option value="">Choose level</option>
+            <option value="D1">D1</option>
+            <option value="D2">D2</option>
+            <option value="D3">D3</option>
+            <option value="NAIA">NAIA</option>
+            <option value="JUCO">JUCO</option>
+          </select>
+
+          <label for="profileRegion">Preferred Region</label>
+          <select id="profileRegion" required>
+            <option value="">Choose region</option>
+            <option value="East">East</option>
+            <option value="West">West</option>
+            <option value="South">South</option>
+            <option value="North">North</option>
+          </select>
+
+          <button type="submit">Calculate My Portal IQ</button>
+        </form>
+
+        <p class="intake-explainer">
+          Your Portal IQ Score measures how strong of a roster fit you are by comparing your player profile to each school's roster size, position depth, transfer level, class year, and region.
+        </p>
+      </section>
+
+
+      <section class="finder" id="finder" aria-labelledby="finder-title" hidden>
+        <div class="section-heading results-heading">
+          <div>
+            <p class="eyebrow">School Lookup</p>
+            <h2 id="finder-title">Enter A School</h2>
+          </div>
+          <div class="results-actions">
+            <p class="result-count">Prototype data shown for demonstration</p>
+            <button type="button" id="editProfileButton">Edit My Info</button>
+          </div>
+        </div>
+        <div class="finder-grid">
+          <form class="school-search" id="schoolForm">
+            <label for="schoolInput">School name</label>
+            <div class="input-row">
+              <input id="schoolInput" autocomplete="off" placeholder="Try Vanderbilt, LSU, Wake Forest..." />
+              <button type="submit">Search</button>
+            </div>
+            <datalist id="schoolList"></datalist>
+            <div id="schoolSuggestions" class="school-suggestions" hidden></div>
+            <p id="searchHint">Type a school name above, choose a suggestion, then press Search.</p>
+          </form>
+
+          <aside class="fit-card" aria-labelledby="fitTitle">
+            <span class="fit-label" id="fitTitle">Portal IQ Score</span>
+            <strong id="fitScore">--</strong>
+            <p class="fit-label-value" id="fitLabel">Score pending</p>
+            <p id="fitSummary">Search for a school to see the opportunity snapshot.</p>
+          </aside>
+        </div>
+
+        <article class="portal-score-detail-card" id="portalScoreDetails" hidden>
+          <div class="score-detail-heading">
+            <div>
+              <p class="eyebrow">Portal IQ Result</p>
+              <h3 id="resultSchoolName">School not selected</h3>
+              <p id="resultSchoolConference">Pick a school</p>
+            </div>
+          </div>
+          <div class="score-detail-grid">
+            <div>
+              <span>Total Roster Size</span>
+              <strong id="resultRosterSize">--</strong>
+            </div>
+            <div>
+              <span>Your Position Count</span>
+              <strong id="resultPositionCount">--</strong>
+            </div>
+          </div>
+          <div class="score-breakdown-list" id="scoreBreakdownList"></div>
+        </article>
+        <div class="result-layout" id="schoolResult" hidden>
+          <div class="school-tabs" role="tablist" aria-label="School profile sections">
+            <button class="tab-button active" type="button" data-tab="overview">Overview</button>
+            <button class="tab-button" type="button" data-tab="roster">Roster/Transfers</button>
+            <button class="tab-button" type="button" data-tab="coaches">Coaches</button>
+          </div>
+
+          <div class="tab-panel active" data-tab-panel="overview">
+            <article class="school-overview">
+              <div class="school-identity">
+                <div class="school-logo-wrap" id="schoolLogoFallback">
+                  <img id="schoolLogo" alt="" />
+                  <span id="schoolLogoInitials">IQ</span>
+                </div>
+                <div class="school-copy">
+                  <p class="eyebrow" id="conferenceName">Conference</p>
+                  <h2 id="schoolName">School</h2>
+                  <div class="school-profile-grid" id="schoolProfileGrid"></div>
+                  <div class="weather-chart" id="schoolWeatherChart" aria-label="Average weather during five school-year months"></div>
+                </div>
+              </div>
+              <div class="badge" id="opportunityBadge">Balanced</div>
+            </article>
+
+<article class="team-stats-panel" aria-labelledby="team-stats-title">
+              <div class="contact-heading">
+                <div>
+                  <p class="eyebrow" id="teamStatsSeason">Team Stats</p>
+                  <h3 id="team-stats-title">2026 Team Performance</h3>
+                </div>
+                <a id="teamStatsSource" class="source-link" href="#" target="_blank" rel="noopener">Stats source</a>
+              </div>
+              <p id="recordRefreshStatus" class="record-refresh-status">Current records check every 24 hours.</p>
+              <div class="team-stats-grid">
+                <div class="team-stat-card">
+                  <span>2026 Overall Record</span>
+                  <strong id="teamRecord">--</strong>
+                  <p>Overall wins and losses for the current season.</p>
+                </div>
+                <div class="team-stat-card">
+                  <span class="conference-record-label">2026 Conference Record</span>
+                  <strong id="previousRecord">--</strong>
+                  <p>Conference-play wins and losses for the current season.</p>
+                </div>
+                <div class="team-stat-card">
+                  <span>Current RPI Rank</span>
+                  <strong id="currentRpiRank">--</strong>
+                  <p>Current ranking estimate for the program profile.</p>
+                </div>
+                <div class="team-stat-card">
+                  <span>Team Batting Average</span>
+                  <strong id="teamBattingAverage">--</strong>
+                  <p>How often the offense records hits across official at-bats.</p>
+                </div>
+                <div class="team-stat-card">
+                  <span>Team ERA</span>
+                  <strong id="teamEra">--</strong>
+                  <p>Earned runs allowed per nine innings by the pitching staff.</p>
+                </div>
+              </div>
+              <p id="teamStatsNote" class="contact-note"></p>
+            </article>
+
+            <div class="metric-grid" id="metrics">
+              <article>
+                <span>Current Seniors</span>
+                <strong id="seniorCount">0</strong>
+                <p>Players listed as seniors or graduate students on the current roster.</p>
+              </article>
+              <article>
+                <span>Recent Transfers Taken</span>
+                <strong id="transferCount">0</strong>
+                <p>Estimated incoming transfers added across the last two recruiting cycles.</p>
+              </article>
+              <article>
+                <span>Likely Openings</span>
+                <strong id="openings">0</strong>
+                <p>Roster churn signal based on seniors, draft risk, and recent portal activity.</p>
+              </article>
+              <article>
+                <span>Best Position Fit</span>
+                <strong id="positionNeed">--</strong>
+                <p>Primary position group where the roster appears most open.</p>
+              </article>
+            </div>
+            <article class="program-history-panel" aria-labelledby="program-history-title">
+              <div class="contact-heading">
+                <div>
+                  <p class="eyebrow">Program History</p>
+                  <h3 id="program-history-title">Championship And Postseason Resume</h3>
+                </div>
+              </div>
+              <div class="program-history-grid">
+                <div class="program-history-card">
+                  <span>Conference Championships</span>
+                  <strong id="conferenceChampionships">--</strong>
+                  <p>League title history for the selected program.</p>
+                </div>
+                <div class="program-history-card">
+                  <span>Tournament Appearances</span>
+                  <strong id="tournamentAppearances">--</strong>
+                  <p>NCAA tournament resume and postseason reach.</p>
+                </div>
+                <div class="program-history-card omaha-history-card">
+                  <span>Omaha Appearances</span>
+                  <strong id="omahaAppearances">--</strong>
+                  <p>College World Series trips to Omaha.</p>
+                </div>
+              </div>
+              <p id="programHistoryNote" class="contact-note"></p>
+            </article>
+            <article class="draft-panel" aria-labelledby="draft-title">
+              <div class="contact-heading">
+                <div>
+                  <p class="eyebrow">Player Development</p>
+                  <h3 id="draft-title">MLB Draft Picks From 2021-2025</h3>
+                </div>
+              </div>
+              <div class="draft-summary-grid">
+                <div class="draft-total-card">
+                  <span>Total MLB Picks</span>
+                  <strong id="mlbDraftTotal">--</strong>
+                  <p>Players selected across the previous five MLB Drafts.</p>
+                </div>
+                <div class="draft-total-card first-round-card">
+                  <span>1st Round Picks</span>
+                  <strong id="mlbFirstRoundTotal">--</strong>
+                  <p>First-round selections from 2021-2025.</p>
+                </div>
+                <div id="mlbDraftYearList" class="draft-year-list"></div>
+              </div>
+              <p id="mlbDraftNote" class="contact-note"></p>
+            </article>
+          </div>
+
+          <div class="tab-panel" data-tab-panel="roster">
+            <article class="roster-panel" aria-labelledby="roster-class-title">
+              <div class="contact-heading">
+                <div>
+                  <p class="eyebrow">Current Roster</p>
+                  <h3 id="roster-class-title">Players By Class/Age And Position</h3>
+                </div>
+              </div>
+              <h4>Class/Age</h4>
+              <div id="rosterClassList" class="roster-class-grid"></div>
+              <h4>Position Groups</h4>
+              <div class="roster-total-card">
+                <span>Total Players</span>
+                <strong id="rosterTotalPlayers">--</strong>
+              </div>
+              <div id="rosterPositionList" class="roster-position-grid"></div>
+              <p id="rosterClassNote" class="contact-note"></p>
+            </article>
+
+            <article class="transfer-panel" aria-labelledby="transfer-title">
+              <div class="contact-heading">
+                <div>
+                  <p class="eyebrow">Transfer History</p>
+                  <h3 id="transfer-title">Recent Portal Pickups And Class Breakdown</h3>
+                </div>
+              </div>
+              <div class="transfer-history-grid">
+                <div>
+                  <h4>Transfers Added By Year</h4>
+                  <div id="transferYearList" class="transfer-year-list"></div>
+                </div>
+                <div>
+                  <h4>Current-Cycle Class/Age</h4>
+                  <div id="transferClassList" class="class-breakdown"></div>
+                </div>
+                <div>
+                  <h4>Junior College Pickups</h4>
+                  <div id="jucoTransferSummary" class="juco-summary"></div>
+                </div>
+                <div>
+                  <h4>Previous Conferences They Took From</h4>
+                  <div id="transferSourceList" class="source-conference-list"></div>
+                </div>
+              </div>
+              <p id="transferHistoryNote" class="contact-note"></p>
+            </article>
+
+            <article class="origin-panel" aria-labelledby="origin-title">
+              <div class="contact-heading">
+                <div>
+                  <p class="eyebrow">Recruiting Footprint</p>
+                  <h3 id="origin-title">Where Players Come From</h3>
+                </div>
+                <p class="origin-summary" id="recruitOriginSummary">Prototype origin mix</p>
+              </div>
+              <div class="origin-content">
+                <div class="origin-chart-wrap">
+                  <div class="origin-chart" id="recruitOriginChart" aria-label="Player origin pie chart"></div>
+                </div>
+                <div class="origin-legend" id="recruitOriginLegend"></div>
+              </div>
+              <p id="recruitOriginNote" class="contact-note"></p>
+            </article>
+          </div>
+
+          <div class="tab-panel" data-tab-panel="coaches">
+            <article class="contact-panel" aria-labelledby="contact-title">
+              <div class="contact-heading">
+                <div>
+                  <p class="eyebrow">Coach Contact Finder</p>
+                  <h3 id="contact-title">Baseball Staff Contacts</h3>
+                </div>
+                <a id="contactSource" class="source-link" href="#" target="_blank" rel="noopener">Official directory</a>
+              </div>
+              <div id="contactList" class="contact-list"></div>
+              <p id="contactNote" class="contact-note"></p>
+            </article>
+
+            <article class="staff-panel" aria-labelledby="staff-title">
+              <div class="contact-heading">
+                <div>
+                  <p class="eyebrow">Staff Continuity</p>
+                  <h3 id="staff-title">Head Coach And Pitching Coach Tenure</h3>
+                </div>
+                <a id="staffSource" class="source-link" href="#" target="_blank" rel="noopener">Official bios</a>
+              </div>
+              <div id="staffList" class="staff-list"></div>
+              <p id="staffNote" class="contact-note"></p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
