@@ -1,3 +1,61 @@
+const SUPABASE_URL = "https://iwkwtlvzghnqodpuixgh.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_FtPdRj6ARe3Rx3lHMy7vLg_yhwcMnuh";
+
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+async function loadSchools() {
+  const { data, error } = await supabaseClient
+    .from("schools")
+    .select("*")
+    .order("school", { ascending: true });
+
+  if (error) {
+    console.error("Error loading schools:", error);
+    return;
+  }
+
+  displaySchools(data);
+}
+
+function displaySchools(schools) {
+  const schoolList = document.getElementById("school-list");
+
+  if (!schoolList) {
+    console.error("No element found with id='school-list'");
+    return;
+  }
+
+  schoolList.innerHTML = "";
+
+  schools.forEach((school) => {
+    const card = document.createElement("div");
+    card.className = "school-card";
+
+    card.innerHTML = `
+      <h2>${school.school}</h2>
+      <p><strong>Conference:</strong> ${school.conference || "N/A"}</p>
+      <p><strong>Region:</strong> ${school.region || "N/A"}</p>
+      <p><strong>Roster Size:</strong> ${school.roster_size || "N/A"}</p>
+      <p><strong>Transfers:</strong> ${school.transfers || "N/A"}</p>
+      <p><strong>Seniors:</strong> ${school.seniors || "N/A"}</p>
+      <p><strong>Coach:</strong> ${school.coach_name || "N/A"}</p>
+      <p><strong>Email:</strong> ${school.coach_email || "N/A"}</p>
+      <p><strong>Phone:</strong> ${school.coach_phone || "N/A"}</p>
+      <p><strong>Portal IQ Score:</strong> ${school.portal_iq_score || "N/A"}</p>
+      <p><strong>Last Updated:</strong> ${school.last_updated || "N/A"}</p>
+      ${
+        school.roster_link
+          ? `<a href="${school.roster_link}" target="_blank">View Roster</a>`
+          : ""
+      }
+    `;
+
+    schoolList.appendChild(card);
+  });
+}
+
+loadSchools();
+
 const schools = [
   {
     "name": "Boston College",

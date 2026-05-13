@@ -1947,3 +1947,55 @@ body.lookup-active .nav {
 .school-pick.active .school-pick-meta {
   color: inherit;
 }
+
+.supabase-school-section {
+  width: min(1180px, calc(100% - 32px));
+  margin: 24px auto 56px;
+}
+
+.supabase-school-list:empty {
+  display: none;
+}
+
+.supabase-school-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.school-card {
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 12px 28px rgba(var(--hero-primary-rgb), 0.08);
+}
+
+.school-card h2 {
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-size: 1.25rem;
+}
+
+.school-card p {
+  margin: 6px 0;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.school-card strong {
+  color: var(--ink);
+}
+
+.school-card a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  margin-top: 10px;
+  padding: 0 12px;
+  color: #ffffff;
+  background: var(--navy);
+  border-radius: 7px;
+  font-weight: 800;
+  text-decoration: none;
+}
